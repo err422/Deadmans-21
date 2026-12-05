@@ -1,0 +1,6 @@
+{
+  "name": "Deadman's 21",
+  "description": "A first-person PS1/CRT analog-horror deck-rigging Blackjack roguelite. Customize the shared shoe, slip rigged cards from your hidden sleeve, and survive an endless escalating debt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-void: #070807;
+  --color-felt: #0e1712;
+  --color-iron: #171b18;
+  --color-iron-edge: #2c332d;
+  --color-bone: #e6dec9;
+  --color-bone-muted: #9e9786;
+  --color-amber-crt: #d89a3c;
+  --color-crimson: #c62b32;
+  --color-phosphor: #8eb689;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #070807;
+    color: #e6dec9;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  canvas {
+    touch-action: none;
+  }
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle PS1 2x2 Bayer dither + CRT scanlines + radial analog vignette (no backdrop-filter) */
+.ps1-dither {
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.28) 1px, transparent 0),
+    radial-gradient(rgba(255, 240, 210, 0.03) 1px, transparent 0);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+  pointer-events: none;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  pointer-events: none;
+}
+
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(3, 5, 4, 0.44) 80%,
+    rgba(2, 3, 2, 0.84) 100%
+  );
+  pointer-events: none;
+}
+
+.crt-screen-glass {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(216, 154, 60, 0.04) 0px,
+      rgba(216, 154, 60, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, rgba(216, 154, 60, 0.08) 0%, rgba(10, 12, 9, 0.96) 90%);
+}
+
+.font-display-stroke {
+  font-family: var(--font-display);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(7, 8, 7, 0.85);
+}
+
+@keyframes lamp-flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.97; }
+  50% { opacity: 0.9; }
+  52% { opacity: 0.99; }
+  84% { opacity: 0.96; }
+  85% { opacity: 0.86; }
+  86% { opacity: 1; }
+}
+
+@keyframes dealer-breathe {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.012); }
+}
+
+@keyframes shake-light {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -2px, 0); }
+  60% { transform: translate3d(-3px, 1px, 0); }
+  80% { transform: translate3d(2px, -1px, 0); }
+}
+
+@keyframes shake-heavy {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-9px, 4px, 0); }
+  30% { transform: translate3d(8px, -5px, 0); }
+  45% { transform: translate3d(-6px, -3px, 0); }
+  65% { transform: translate3d(5px, 4px, 0); }
+  80% { transform: translate3d(-3px, 2px, 0); }
+}
+
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, -22px, 0) scale(0.92) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sleeve-slip {
+  0% {
+    opacity: 0;
+    transform: translate3d(-36px, 48px, 0) scale(0.94) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes glitch-flash {
+  0% { opacity: 0.85; transform: translate3d(-3px, 0, 0); }
+  35% { opacity: 0.4; transform: translate3d(3px, 0, 0); }
+  70% { opacity: 0.65; transform: translate3d(-2px, 0, 0); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0); }
+}
+
+.animate-lamp {
+  animation: lamp-flicker 7.5s infinite;
+}
+
+.animate-dealer {
+  animation: dealer-breathe 5.2s ease-in-out infinite;
+}
+
+.animate-shake-light {
+  animation: shake-light 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-shake-heavy {
+  animation: shake-heavy 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-card-enter {
+  animation: card-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sleeve-slip {
+  animation: sleeve-slip 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-glitch-flash {
+  animation: glitch-flash 320ms steps(4, end) forwards;
+}
+
+@keyframes dread-vignette-pulse {
+  0%, 100% { opacity: 0.42; }
+  45% { opacity: 0.85; }
+  58% { opacity: 0.56; }
+  72% { opacity: 0.92; }
+}
+
+@keyframes combo-tick-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes menu-flicker {
+  0%, 100% { opacity: 0.98; }
+  92% { opacity: 0.98; }
+  93% { opacity: 0.84; }
+  94% { opacity: 0.99; }
+  97% { opacity: 0.92; }
+  98% { opacity: 1; }
+}
+
+.dread-vignette {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(198, 43, 50, 0) 46%,
+    rgba(155, 18, 24, 0.28) 78%,
+    rgba(120, 8, 14, 0.62) 100%
+  );
+  animation: dread-vignette-pulse 1.35s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.animate-combo-tick {
+  animation: combo-tick-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-menu-flicker {
+  animation: menu-flicker 5.4s steps(2, end) infinite;
+}
+
+/* Custom subtle dark scrollbars for drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d100e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e3630;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #465249;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lamp,
+  .animate-dealer,
+  .animate-shake-light,
+  .animate-shake-heavy,
+  .animate-card-enter,
+  .animate-sleeve-slip,
+  .animate-glitch-flash,
+  .dread-vignette,
+  .animate-combo-tick,
+  .animate-menu-flicker {
+    animation: none !important;
+  }
+}
